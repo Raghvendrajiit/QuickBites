@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBites - Menu</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav>
+        <div class="logo">QuickBites</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="restaurants.html">Restaurants</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+        <div class="cart">
+            <a href="order.html">Cart (<span id="cart-count">0</span>)</a>
+        </div>
+    </nav>
+    <div class="content">
+        <h1>Menu</h1>
+        <div class="menu-container">
+            <!-- Starters Section -->
+            <h2>Starters</h2>
+            <div class="menu-item">
+                <img src="chowmein.jpg" alt="Spring Rolls" width="100">
+                <h3>Chowmein</h3>
+                <p>₹120.99</p>
+                <button onclick="addToCart('Spring Rolls', 35.99)">Add to Cart</button>
+            </div>
+            <!-- Main Course Section -->
+            <h2>Main Course</h2>
+            <div class="menu-item">
+                <img src="chillipotato.jpg" alt="Margherita Pizza" width="100">
+                <h3>Chilli Potato</h3>
+                <p>₹125.99</p>
+                <button onclick="addToCart('Margherita Pizza', 125.99)">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 QuickBites. All rights reserved.</p>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Function to add an item to the cart
+        function addToCart(itemName, itemPrice) {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const existingItem = cart.find(item => item.name === itemName);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: itemName, price: itemPrice, quantity: 1 });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        // Function to update cart count dynamically
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById("cart-count").textContent = count;
+        }
+
+        // Initialize cart count on page load
+        document.addEventListener("DOMContentLoaded", updateCartCount);
+    </script>
+</body>
+</html>

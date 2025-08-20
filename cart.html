@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBites - Cart</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav>
+        <div class="logo">QuickBites</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="restaurants.html">Restaurants</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+        <div class="cart">
+            <a href="order.html">Cart (<span id="cart-count">0</span>)</a>
+        </div>
+    </nav>
+    <div class="content">
+        <h1>Your Cart</h1>
+        <div id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-summary">
+            <h2>Total: ₹<span id="cart-total">0.00</span></h2>
+            <button id="checkout-button">Checkout</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 QuickBites. All rights reserved.</p>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+    </footer>
+    <script>
+        // Show cart content dynamically
+        document.addEventListener("DOMContentLoaded", () => {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const cartItemsContainer = document.getElementById("cart-items");
+            const cartTotal = document.getElementById("cart-total");
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+            } else {
+                cart.forEach(item => {
+                    const itemRow = document.createElement("div");
+                    itemRow.classList.add("cart-item");
+                    itemRow.innerHTML = `
+                        <h3>${item.name}</h3>
+                        <p>Price: ₹${item.price}</p>
+                        <p>Quantity: ${item.quantity}</p>
+                        <hr>
+                    `;
+                    cartItemsContainer.appendChild(itemRow);
+                    total += item.price * item.quantity;
+                });
+                cartTotal.textContent = total.toFixed(2);
+            }
+        });
+
+        // Handle checkout button
+        document.getElementById("checkout-button").addEventListener("click", () => {
+            alert("Checkout is not implemented yet!");
+        });
+    </script>
+</body>
+</html>
